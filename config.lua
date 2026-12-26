@@ -19,15 +19,19 @@ Config.features = {
     wStart        = false,  -- Press W in the driver seat to start the engine
     propStuck     = true,   -- /propfix removes props stuck to your character
     jumpSpam      = true,   -- Chance to ragdoll when jumping while running
-    disablePunch  = true,  -- Blocks melee unless you are locked on to a target
+    disablePunch  = false,  -- Blocks melee unless you are locked on to a target
     firstPerson   = true,   -- Forces first person while aiming (see Config.firstPerson)
     headshots     = false,  -- Headshots aren't one-shot kills; set how many it takes (see Config.headshots)
+    allItems      = true,   -- Admin /allitems: a free shop holding every ox_inventory item (needs ox_inventory)
+    cloneSkin     = false,  -- Admin /cloneskin: wear any character's saved nf_skin look (Qbox only, needs nf_skin + oxmysql)
 }
 
 Config.commands = {
     playerInfo = { enabled = true, command = 'info' },
     autoWalk   = { enabled = true, command = 'autowalk' },
     propStuck  = { enabled = true, command = 'propfix' },
+    allItems   = { enabled = true, command = 'allitems', restricted = 'group.admin' },
+    cloneSkin  = { enabled = true, command = 'cloneskin', restricted = 'group.admin' },
 }
 
 -- Feature settings ---------------------------------------------------------
@@ -51,6 +55,13 @@ Config.noRoll = {
     ragdollTime = 3000,      -- ms
 }
 
+Config.noVehWeapons = {
+    allowVehicles = {        -- Spawn names of vehicles whose weapons stay usable
+        'firetruk',          -- fire truck roof water cannon (gldnrmz-firejob)
+        'lsfdtruck',         -- LSFD engine roof water cannon (gldnrmz-firejob)
+    },
+}
+
 Config.vehicleCombat = {
     interval = 500,          -- ms between occupant checks while in a vehicle
 }
@@ -71,6 +82,10 @@ Config.firstPerson = {
     vehicleAiming = true,    -- First person while aiming inside a vehicle
     bikeAiming = true,       -- First person while aiming on a bike or motorcycle
     disarmOnEnter = true,    -- Holsters your weapon if you enter a vehicle while aiming
+    ignoreVehicles = {       -- Spawn names of vehicles where none of this applies (aiming stays as it is)
+        'firetruk',          -- fire truck: the roof water cannon aims in third person (gldnrmz-firejob)
+        'lsfdtruck',         -- LSFD engine: same
+    },
 }
 
 Config.headshots = {

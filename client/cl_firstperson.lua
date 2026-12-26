@@ -21,8 +21,20 @@ end
 
 if not (cfg.onFootAiming or cfg.vehicleAiming or cfg.bikeAiming) then return end
 
+-- Vehicles left alone (Config.firstPerson.ignoreVehicles), e.g. the fire truck's water cannon.
+-- Model hashes can come back signed or unsigned, so compare them unsigned.
+local ignored = {}
+for _, model in ipairs(cfg.ignoreVehicles or {}) do
+    ignored[GetHashKey(model) & 0xFFFFFFFF] = true
+end
+
+local function isIgnored(vehicle)
+    return vehicle and vehicle ~= 0 and ignored[GetEntityModel(vehicle) & 0xFFFFFFFF] or false
+end
+
 local function shouldForce()
     if not cache.vehicle then return cfg.onFootAiming end
+    if isIgnored(cache.vehicle) then return false end
     if IsPedOnAnyBike(cache.ped) then return cfg.bikeAiming end
     return cfg.vehicleAiming
 end
@@ -123,7 +135,8 @@ if cfg.disarmOnEnter and (cfg.vehicleAiming or cfg.bikeAiming) then
         end)
     end
 
-    local function handleEntryAim()
+    local function handleEntryAim(vehicle)
+        if isIgnored(vehicle) then return end
         if cache.weapon and (IsPlayerFreeAiming(cache.playerId) or aimHeld()) then
             disarm()
             blockAimUntilReleased()
@@ -133,7 +146,7 @@ if cfg.disarmOnEnter and (cfg.vehicleAiming or cfg.bikeAiming) then
     CreateThread(function()
         while true do
             if cache.weapon and not cache.vehicle and IsPedGettingIntoAVehicle(cache.ped) then
-                handleEntryAim()
+                handleEntryAim(GetVehiclePedIsTryingToEnter(cache.ped))
                 Wait(0)
             else
                 Wait(100)
@@ -142,7 +155,7 @@ if cfg.disarmOnEnter and (cfg.vehicleAiming or cfg.bikeAiming) then
     end)
 
     lib.onCache('vehicle', function(vehicle)
-        if vehicle then handleEntryAim() end
+        if vehicle then handleEntryAim(vehicle) end
     end)
 end
 

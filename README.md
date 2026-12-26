@@ -22,7 +22,7 @@ A set of small gameplay tweaks for Qbox, QBCore and ESX servers. Each feature ha
 | `autowalk` | on | `/autowalk` makes you wander like an AI ped. Moving, sprinting, jumping, aiming or getting hurt cancels it. |
 | `vehicleCombat` | on | Lets players in the same vehicle shoot each other. |
 | `noHelmet` | on | Stops the automatic motorcycle helmet. `qbx_smallresources` has the same feature, so you only need one of them. |
-| `noVehWeapons` | on | Disables vehicle-mounted weapons. |
+| `noVehWeapons` | on | Disables vehicle-mounted weapons, except on vehicles listed in `Config.noVehWeapons.allowVehicles` (spawn names; `firetruk` by default, for its water cannon). |
 | `pauseMap` | on | Plays a map-reading animation while the pause menu is open. |
 | `look` | on | Your head turns toward the closest player who is talking. |
 | `leap` | on | Hold Sprint and press **G** to dive. Players can rebind it under Settings > Key Bindings > FiveM. |
@@ -33,8 +33,10 @@ A set of small gameplay tweaks for Qbox, QBCore and ESX servers. Each feature ha
 | `propStuck` | on | `/propfix` removes props stuck to your character. |
 | `jumpSpam` | on | 25% chance to ragdoll when jumping while running. |
 | `disablePunch` | off | Blocks melee unless you are locked on to a target. |
-| `firstPerson` | on | Forces first person while aiming in vehicles and on bikes (on-foot and always-on are optional). Your view switches back when you stop aiming. |
+| `firstPerson` | on | Forces first person while aiming in vehicles and on bikes (on-foot and always-on are optional). Your view switches back when you stop aiming. Vehicles in `Config.firstPerson.ignoreVehicles` (spawn names; `firetruk` by default, for its water cannon) are left alone. |
 | `headshots` | off | Headshots aren't instant kills. Each headshot deals a fixed share of health, so it always takes `shotsToKill` headshots (3 by default, set per weapon in `Config.headshots`) to kill a player at full health. |
+| `allItems` | on | Admin `/allitems [search]` opens a free shop holding every ox_inventory item (or those whose name or label contains the search). Restricted to `group.admin` in `Config.commands.allItems`. |
+| `cloneSkin` | off | Admin `/cloneskin [player]` puts on any character's saved look from the database (Qbox with nf_skin only). Give a server ID, a citizen ID or part of a character name; several matches open a list to pick from. Nothing is saved, so a relog or `/cloneskin` with nothing after it brings your own look back (unless you press Save in the clothing menu while wearing it). Restricted to `group.admin` in `Config.commands.cloneSkin`. |
 
 Command names can be changed or disabled under `Config.commands`. Each feature's settings (chances, timings, keys, models) are further down in `config.lua`.
 
